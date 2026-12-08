@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1분 허리 체크</title>
+<meta name="description" content="스마일허리 제이 코치 · 10문항에 답하면 지금 내 허리 상태를 확인할 수 있어요.">
+<meta property="og:title" content="1분 허리 체크 · 스마일허리">
+<meta property="og:description" content="10문항에 답하면 지금 내 허리 상태가 보입니다.">
+<meta property="og:image" content="https://smilehuri.netlify.app/img/og.jpg">
+<meta property="og:url" content="https://smilehuri.netlify.app/selfcheck">
+<link rel="canonical" href="https://smilehuri.netlify.app/selfcheck">
+<link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#ffffff">
+<style>
+@font-face{font-family:"Pretendard";src:url("fonts/PretendardVariable.woff2") format("woff2-variations"),url("fonts/PretendardVariable.woff2") format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:light;--ground:#FFFFFF;--panel:#F4F3EF;--panel-2:#E9E7E1;--ink:#151A17;--ink-2:#4F5852;--ink-3:#747C77;--line:rgba(21,26,23,.12);--line-2:rgba(21,26,23,.22);--accent:#BF5E27;--accent-soft:rgba(191,94,39,.10);--kakao:#FEE500;--kakao-ink:#191600;--font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased;padding-bottom:110px}
+.wrap{max-width:620px;margin:0 auto;padding-inline:16px}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.top{display:flex;align-items:center;justify-content:space-between;padding-block:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .mark{display:grid;filter:drop-shadow(0 4px 12px rgba(229,138,78,.35))}
+.brand .word{display:flex;flex-direction:column;line-height:1.05}
+.brand .word b{font-size:1rem;font-weight:800;letter-spacing:-.035em}
+.brand .word small{margin-top:4px;font-size:.54rem;font-weight:600;letter-spacing:.3em;color:var(--accent);white-space:nowrap}
+.back{font-size:.85rem;color:var(--ink-2);text-decoration:none}
+.intro{padding-block:12px 14px;text-align:center}
+.badge{display:inline-block;font-size:.8rem;font-weight:800;color:#fff;background:var(--accent);border-radius:8px;padding:4px 12px}
+.intro h1{margin:14px 0 8px;font-size:clamp(1.7rem,7vw,2.2rem);font-weight:850;letter-spacing:-.05em;line-height:1.25}
+.intro p{margin:0;color:var(--ink-2);font-size:.95rem}
+.progress{position:sticky;top:0;z-index:5;background:var(--ground);padding-block:12px;display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--panel-2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s ease}
+.progress b{font-size:.9rem;font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
+.q{margin:12px 0 0;border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:16px 16px 14px;scroll-margin-top:60px;transition:border-color .2s}
+.q.done{border-color:rgba(229,138,78,.35)}
+.q legend{float:left;width:100%;display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;letter-spacing:-.03em;margin-bottom:10px;padding:0}
+.qn{font-size:.82rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.opts{clear:both;display:grid;gap:6px}
+.opt{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:.93rem;color:var(--ink-2);line-height:1.45;transition:background .15s,border-color .15s}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-2);transition:.15s}
+.opt:has(input:checked){background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:600}
+.opt:has(input:checked)::before{border:5px solid var(--accent);background:#fff}
+.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.go{width:100%;min-height:54px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:800;font-size:1.02rem;cursor:pointer}
+.go:disabled{background:var(--panel-2);color:var(--ink-3);cursor:default}
+.result{margin-top:22px;scroll-margin-top:64px}
+.res-card{background:linear-gradient(160deg,#FBF1EA,#FFFFFF);border:1px solid rgba(229,138,78,.35);border-radius:22px;padding:24px 20px;text-align:center}
+.res-card .lab{font-size:.8rem;font-weight:600;color:var(--ink-2)}
+.res-card .cnt{font-size:3rem;font-weight:850;letter-spacing:-.04em;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.res-card .cnt small{font-size:1.1rem;color:var(--ink-3);font-weight:600}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:16px 0 6px}
+.meter span{height:6px;border-radius:99px;background:var(--panel-2)}
+.meter span.on{background:var(--accent)}
+.meter-lab{display:grid;grid-template-columns:repeat(4,1fr);font-size:.68rem;color:var(--ink-3)}
+.meter-lab span.on{color:var(--accent);font-weight:700}
+.res-card h2{margin:16px 0 8px;font-size:1.25rem;font-weight:800;letter-spacing:-.04em;line-height:1.45}
+.res-card p{margin:0;font-size:.92rem;color:var(--ink-2)}
+.low{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.low b{display:block;font-size:.95rem;margin-bottom:8px}
+.low ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.low li{font-size:.82rem;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
+.note{margin-top:12px;padding:16px 18px;border-radius:18px;background:var(--panel-2);font-size:.88rem;color:var(--ink-2);line-height:1.65}
+.note b{color:var(--ink)}
+.cta{margin-top:14px;border-radius:20px;padding:22px 20px;background:linear-gradient(160deg,#F4F3EF,#FBF7F2);border:1px solid var(--line-2)}
+.cta h3{margin:0;font-size:1.15rem;font-weight:800;letter-spacing:-.03em}
+.cta p{margin:6px 0 14px;font-size:.88rem;color:var(--ink-2)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;width:100%;font-size:.98rem}
+.btn-kakao{background:var(--kakao);color:var(--kakao-ink)}
+.btn-line{background:transparent;border:1px solid var(--line-2);color:var(--ink);margin-top:8px}
+.ebook{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;margin-top:12px;padding:14px;border-radius:18px;border:1px solid rgba(229,138,78,.35);background:rgba(229,138,78,.08);text-decoration:none}
+.ebook img{display:block;width:100%;height:auto;border-radius:3px;filter:drop-shadow(0 8px 14px rgba(21,26,23,.22))}
+.ebook small{display:block;font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.ebook b{display:block;font-size:.98rem;letter-spacing:-.03em;line-height:1.4;margin-top:2px}
+.ebook span{display:block;font-size:.8rem;color:var(--ink-2);margin-top:4px}
+.again{display:block;margin:14px auto 0;background:none;border:0;color:var(--ink-3);font-size:.85rem;text-decoration:underline;cursor:pointer}
+.disc{margin-top:22px;font-size:.74rem;color:var(--ink-3);line-height:1.7}
+.disc b{color:var(--ink-2)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.dock .in{max-width:620px;margin:0 auto}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--ground);padding:10px 16px;border-radius:999px;font-size:.86rem;font-weight:600;z-index:40;white-space:nowrap}
+.fade{animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 34 34"><defs><radialGradient id="mg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F6B07E"/><stop offset=".6" stop-color="#E58A4E"/><stop offset="1" stop-color="#C9652E"/></radialGradient></defs><circle cx="17" cy="17" r="16" fill="url(#mg)"/><circle cx="17" cy="17" r="13.6" fill="none" stroke="rgba(255,255,255,.38)" stroke-width=".8"/><g fill="#fff"><rect x="15.2" y="7.4" width="6.6" height="3.7" rx="1.7" transform="rotate(-14 18.5 9.25)"/><rect x="12.6" y="12.3" width="6.6" height="3.7" rx="1.7" transform="rotate(-5 15.9 14.15)"/><rect x="12.6" y="17.6" width="6.6" height="3.7" rx="1.7" transform="rotate(5 15.9 19.45)"/><rect x="15.2" y="22.6" width="6.6" height="3.7" rx="1.7" transform="rotate(14 18.5 24.45)"/></g></svg></span>
+      <span class="word"><b>스마일허리</b><small>JAY COACH · BACK CARE</small></span>
+    </a>
+    <a class="back" href="index.html">홈으로</a>
+  </header>
+
+  <section class="intro">
+    <span class="badge">무료 · 1분</span>
+    <h1>1분 허리 체크</h1>
+    <p>항목마다 지금 상태와 가장 가까운 것을<br>하나만 골라주세요. 결과가 바로 나옵니다.</p>
+  </section>
+
+  <div class="progress" aria-hidden="true"><div class="bar"><i id="barFill"></i></div><b id="cntTop">0 / 10</b></div>
+
+  <form id="form" onsubmit="return false">
+    <fieldset class="q" id="q0"><legend><span class="qn">01</span>앉기</legend><div class="opts"><label class="opt"><input type="radio" name="q0" value="0"><span>앉아 있는 시간이 매우 제한된다</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>10~20분만 앉아도 허리가 불편하다</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>오래 앉으면 약간 불편하다</span></label><label class="opt"><input type="radio" name="q0" value="3"><span>앉아 있어도 허리 불편함이 거의 없다</span></label></div></fieldset>
+    <fieldset class="q" id="q1"><legend><span class="qn">02</span>걷기와 서 있기</legend><div class="opts"><label class="opt"><input type="radio" name="q1" value="0"><span>걷거나 서 있는 시간이 매우 제한된다</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>짧게 걸어도 허리가 자주 불편하다</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>오래 걷거나 서 있으면 약간 불편하다</span></label><label class="opt"><input type="radio" name="q1" value="3"><span>걷기와 서기에 큰 불편함이 없다</span></label></div></fieldset>
+    <fieldset class="q" id="q2"><legend><span class="qn">03</span>수면</legend><div class="opts"><label class="opt"><input type="radio" name="q2" value="0"><span>허리 때문에 잠을 자기 어렵다</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>허리 불편함으로 자주 깬다</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>가끔 불편하지만 수면은 가능하다</span></label><label class="opt"><input type="radio" name="q2" value="3"><span>수면 중 허리 불편함이 거의 없다</span></label></div></fieldset>
+    <fieldset class="q" id="q3"><legend><span class="qn">04</span>아침 상태</legend><div class="opts"><label class="opt"><input type="radio" name="q3" value="0"><span>아침에 허리가 매우 뻣뻣하거나 아프다</span></label><label class="opt"><input type="radio" name="q3" value="1"><span>일어날 때 허리가 자주 불편하다</span></label><label class="opt"><input type="radio" name="q3" value="2"><span>가끔 뻣뻣하지만 금방 풀린다</span></label><label class="opt"><input type="radio" name="q3" value="3"><span>아침에도 허리 상태가 편안하다</span></label></div></fieldset>
+    <fieldset class="q" id="q4"><legend><span class="qn">05</span>숙이기</legend><div class="opts"><label class="opt"><input type="radio" name="q4" value="0"><span>허리를 숙이는 동작이 거의 어렵다</span></label><label class="opt"><input type="radio" name="q4" value="1"><span>숙일 때 통증이나 불안감이 자주 있다</span></label><label class="opt"><input type="radio" name="q4" value="2"><span>숙일 때 약간 불편하다</span></label><label class="opt"><input type="radio" name="q4" value="3"><span>숙이는 동작에 큰 불편함이 없다</span></label></div></fieldset>
+    <fieldset class="q" id="q5"><legend><span class="qn">06</span>일어서기</legend><div class="opts"><label class="opt"><input type="radio" name="q5" value="0"><span>앉았다 일어날 때 통증이 심하다</span></label><label class="opt"><input type="radio" name="q5" value="1"><span>일어날 때 허리가 자주 불편하다</span></label><label class="opt"><input type="radio" name="q5" value="2"><span>가끔 불편하지만 움직임은 가능하다</span></label><label class="opt"><input type="radio" name="q5" value="3"><span>일어설 때 불편함이 거의 없다</span></label></div></fieldset>
+    <fieldset class="q" id="q6"><legend><span class="qn">07</span>반복성</legend><div class="opts"><label class="opt"><input type="radio" name="q6" value="0"><span>쉬어도 허리 불편함이 계속 반복된다</span></label><label class="opt"><input type="radio" name="q6" value="1"><span>좋아졌다가 다시 아픈 경우가 잦다</span></label><label class="opt"><input type="radio" name="q6" value="2"><span>가끔 반복되지만 조절은 가능하다</span></label><label class="opt"><input type="radio" name="q6" value="3"><span>반복되는 허리 불편함이 거의 없다</span></label></div></fieldset>
+    <fieldset class="q" id="q7"><legend><span class="qn">08</span>통증 강도 구분</legend><div class="opts"><label class="opt"><input type="radio" name="q7" value="0"><span>통증이 있어도 멈춰야 할지 전혀 모르겠다</span></label><label class="opt"><input type="radio" name="q7" value="1"><span>통증 기준이 없어 자주 헷갈린다</span></label><label class="opt"><input type="radio" name="q7" value="2"><span>어느 정도 구분하지만 아직 불안하다</span></label><label class="opt"><input type="radio" name="q7" value="3"><span>움직여도 되는 기준을 알고 있다</span></label></div></fieldset>
+    <fieldset class="q" id="q8"><legend><span class="qn">09</span>생활 영향</legend><div class="opts"><label class="opt"><input type="radio" name="q8" value="0"><span>허리 때문에 일상생활이 많이 제한된다</span></label><label class="opt"><input type="radio" name="q8" value="1"><span>일상 중 허리를 의식하는 시간이 많다</span></label><label class="opt"><input type="radio" name="q8" value="2"><span>특정 상황에서만 약간 불편하다</span></label><label class="opt"><input type="radio" name="q8" value="3"><span>일상생활에 큰 영향이 없다</span></label></div></fieldset>
+    <fieldset class="q" id="q9"><legend><span class="qn">10</span>관리 방향</legend><div class="opts"><label class="opt"><input type="radio" name="q9" value="0"><span>현재 내 허리 상태를 전혀 모르겠다</span></label><label class="opt"><input type="radio" name="q9" value="1"><span>무엇부터 해야 할지 잘 모르겠다</span></label><label class="opt"><input type="radio" name="q9" value="2"><span>관리 방법은 알지만 꾸준히 어렵다</span></label><label class="opt"><input type="radio" name="q9" value="3"><span>내 상태에 맞는 관리 기준이 있다</span></label></div></fieldset>
+  </form>
+
+  <section class="result" id="result" hidden aria-live="polite">
+    <div class="res-card fade">
+      <div class="lab">10문항 합계</div>
+      <div class="cnt"><span id="resScore">0</span><small> / 30점</small></div>
+      <div class="meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="meter-lab" aria-hidden="true"><span>0~7</span><span>8~15</span><span>16~23</span><span>24~30</span></div>
+      <h2 id="resTitle"></h2>
+      <p id="resBody"></p>
+    </div>
+    <div class="low fade" id="low" hidden><b>먼저 살펴볼 항목</b><ul id="lowList"></ul></div>
+    <div class="note fade">이 점수는 몸이 나쁘다는 뜻이 아니라<br><b>지금까지의 사용 방식이 만든 결과</b>입니다.<br>움직임을 바꾸면 충분히 달라질 수 있습니다.</div>
+
+    <div class="cta fade">
+      <h3>결과를 보내주시면 함께 봐드립니다</h3>
+      <p>체크한 내용이 자동으로 복사됩니다.<br>카톡 창에 붙여넣기만 하세요. 상담은 무료입니다.</p>
+      <a class="btn btn-kakao" id="sendKakao" href="https://open.kakao.com/o/sbhzJCOi" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.7.6.5l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
+        결과 복사하고 카톡 상담하기
+      </a>
+      <a class="btn btn-line" href="https://naver.me/xucZYLKX" target="_blank" rel="noopener">상담 신청서 쓰기</a>
+      <a class="ebook" href="https://www.latpeed.com/products/gYidX" target="_blank" rel="noopener">
+        <img src="img/ebook.jpg" alt="전자책 표지" width="480" height="712" loading="lazy">
+        <div><small>E-BOOK</small><b>점수별 4주 움직임 루틴은<br>전자책에 담았습니다</b><span>또 아픈 허리, 범인은 따로 있습니다 →</span></div>
+      </a>
+    </div>
+    <button class="again" id="again" type="button">다시 체크하기</button>
+  </section>
+
+  <p class="disc">이 체크리스트는 의료 진단 목적이 아닌,<br>현재 움직임 상태를 확인하기 위한 자료입니다.<br><b>저림, 감각 이상, 근력 저하, 심한 통증이 있다면<br>의료진 상담을 권장합니다.</b><br>© 2026 SMILEHURI · JAY COACH</p>
+</div>
+
+<div class="dock" id="dock"><div class="in"><button class="go" id="go" type="button" disabled>10문항 모두 고르면 결과가 나옵니다</button></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+  var KAKAO='https://open.kakao.com/o/sbhzJCOi';
+  var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var qs=$$('.q');
+  var LV=[
+    ['기준 설정이 먼저입니다','혼자 운동을 시작하기보다\n지금 상태에 맞는 기준을 먼저 세워야 합니다.'],
+    ['함께 확인해 볼 때입니다','허리 상태와 움직임 패턴을\n함께 확인해 볼 필요가 있습니다.'],
+    ['생활 움직임 점검이 필요합니다','반복되는 부담이 쌓이고 있을 수 있어\n생활 속 움직임 점검이 필요합니다.'],
+    ['관리 기준이 잘 잡혀 있습니다','지금 관리 기준이 비교적 잘 잡혀 있는 상태입니다.\n지금처럼 꾸준히 이어가세요.']
+  ];
+  function answers(){return qs.map(function(q){var c=q.querySelector('input:checked');return c?+c.value:null})}
+  function update(){
+    var a=answers(),n=a.filter(function(v){return v!==null}).length;
+    $('#cntTop').textContent=n+' / 10';$('#barFill').style.width=(n*10)+'%';
+    qs.forEach(function(q,i){q.classList.toggle('done',a[i]!==null)});
+    var go=$('#go');go.disabled=n<10;
+    go.textContent=n<10?(10-n)+'문항 남았습니다':'결과 보기';
+  }
+  qs.forEach(function(q,i){q.addEventListener('change',function(){
+    update();
+    var next=qs.slice(i+1).find(function(x){return !x.querySelector('input:checked')});
+    if(next)setTimeout(function(){next.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})},220);
+  })});
+  update();
+  function br(t){return t.replace(/\n/g,'<br>')}
+  function show(){
+    var a=answers(),sc=a.reduce(function(s,v){return s+v},0),lv=sc<=7?0:sc<=15?1:sc<=23?2:3;
+    $('#resScore').textContent=sc;
+    $$('.meter span').forEach(function(el,i){el.className=i===lv?'on':''});
+    $$('.meter-lab span').forEach(function(el,i){el.className=i===lv?'on':''});
+    $('#resTitle').textContent=LV[lv][0];$('#resBody').innerHTML=br(LV[lv][1]);
+    var low=qs.filter(function(q,i){return a[i]<=1}).map(function(q){return q.querySelector('legend').lastChild.textContent});
+    $('#low').hidden=!low.length;$('#lowList').innerHTML=low.map(function(t){return '<li>'+t+'</li>'}).join('');
+    $('#result').hidden=false;$('#dock').hidden=true;
+    $('#result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }
+  $('#go').addEventListener('click',show);
+  $('#again').addEventListener('click',function(){$$('#form input').forEach(function(b){b.checked=false});update();$('#result').hidden=true;$('#dock').hidden=false;window.scrollTo({top:0,behavior:'smooth'})});
+  function summary(){
+    var a=answers(),sc=a.reduce(function(s,v){return s+v},0);
+    var t='[1분 허리 체크 결과]\n총점 '+sc+' / 30점\n';
+    qs.forEach(function(q,i){t+='- '+q.querySelector('legend').lastChild.textContent+': '+q.querySelector('input:checked').nextSibling.textContent+'\n'});
+    return t+'\n상담받고 싶습니다.';
+  }
+  function toast(t){var el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){el.hidden=true},2400)}
+  function copyNow(t){var ok=false;try{var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');document.body.removeChild(ta)}catch(e){}try{if(navigator.clipboard)navigator.clipboard.writeText(t).catch(function(){})}catch(e){}return ok}
+  $('#sendKakao').addEventListener('click',function(){var ok=copyNow(summary());toast(ok?'결과를 복사했습니다. 카톡 창에 붙여넣어 주세요':'카톡 창에서 결과를 짧게 적어주세요')});
+})();
+</script>
+<!-- 방문자 통계 (GoatCounter) -->
+<script data-goatcounter="https://smilehuri.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* 버튼 클릭 집계: 누가 눌렀는지는 남지 않고, 어떤 버튼이 몇 번 눌렸는지만 GoatCounter에 기록됩니다 */
+(function(){
+  var PAGE={'/selfcheck':'1분 체크 페이지','/check':'기록장 페이지','/5min':'5분 루틴 페이지'};
+  var SEC={check:'체크 섹션',results:'회원 사례',classes:'수업 안내',how:'진행 과정',coach:'코치 소개',faq:'자주 묻는 질문',start:'상담 섹션'};
+  function area(a){
+    var p=location.pathname.replace(/\.html$/,'').replace(/\/$/,'');
+    if(PAGE[p])return PAGE[p];
+    if(a.closest('.dock'))return '하단 고정 버튼';
+    if(a.closest('footer'))return '맨 아래';
+    var s=a.closest('section');
+    if(s&&s.classList.contains('hero'))return '첫 화면';
+    if(s&&SEC[s.id])return SEC[s.id];
+    return '메인';
+  }
+  function kind(h){
+    if(h.indexOf('open.kakao.com')>-1)return '카톡 상담';
+    if(h.indexOf('naver.me')>-1)return '상담 신청서';
+    if(h.indexOf('latpeed.com')>-1)return '전자책';
+    if(/walk5-routine\.pdf/.test(h))return '5분 루틴 PDF';
+    if(/selfcheck/.test(h))return '1분 허리 체크';
+    if(/(^|\/)check(\.html)?([?#]|$)/.test(h))return '7일 기록장';
+    return '';
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return;
+    var k=kind(a.getAttribute('href')||'');
+    if(!k)return;
+    if(window.goatcounter&&window.goatcounter.count)
+      window.goatcounter.count({path:'클릭: '+k+' ('+area(a)+')',title:k,event:true});
+  },true);
+})();
+</script>
+</body>
+</html>

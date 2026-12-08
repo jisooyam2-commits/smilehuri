@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>걷기 전 5분 허리 움직임 루틴</title>
+<meta name="description" content="스마일허리 제이 코치 · 많이 걷기 전에, 오늘 내 몸이 어떻게 반응하는지부터 확인하는 5분 루틴입니다.">
+<meta property="og:title" content="걷기 전 5분 허리 움직임 루틴 · 스마일허리">
+<meta property="og:description" content="동작 5가지와 7일 체크표를 무료로 받아보세요.">
+<meta property="og:image" content="https://smilehuri.netlify.app/img/walker.jpg">
+<meta property="og:url" content="https://smilehuri.netlify.app/5min">
+<link rel="canonical" href="https://smilehuri.netlify.app/5min">
+<link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#ffffff">
+<style>
+@font-face{font-family:"Pretendard";src:url("fonts/PretendardVariable.woff2") format("woff2-variations"),url("fonts/PretendardVariable.woff2") format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:light;--ground:#FFFFFF;--panel:#F4F3EF;--panel-2:#E9E7E1;--ink:#151A17;--ink-2:#4F5852;--ink-3:#747C77;--line:rgba(21,26,23,.12);--line-2:rgba(21,26,23,.22);--accent:#BF5E27;--accent-soft:rgba(191,94,39,.10);--kakao:#FEE500;--kakao-ink:#191600;--font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased;padding-bottom:110px}
+.wrap{max-width:620px;margin:0 auto;padding-inline:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.top{display:flex;align-items:center;justify-content:space-between;padding-block:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .mark{display:grid;filter:drop-shadow(0 4px 12px rgba(229,138,78,.35))}
+.brand .word{display:flex;flex-direction:column;line-height:1.05}
+.brand .word b{font-size:1rem;font-weight:800;letter-spacing:-.035em}
+.brand .word small{margin-top:4px;font-size:.54rem;font-weight:600;letter-spacing:.3em;color:var(--accent);white-space:nowrap}
+.back{font-size:.85rem;color:var(--ink-2);text-decoration:none}
+.intro{padding-block:12px 6px;text-align:center}
+.badge{display:inline-block;font-size:.8rem;font-weight:800;color:#fff;background:var(--accent);border-radius:8px;padding:4px 12px}
+.intro .q{margin:16px 0 0;font-size:.92rem;color:var(--ink-2)}
+.intro h1{margin:6px 0 10px;font-size:clamp(1.8rem,8vw,2.3rem);font-weight:850;letter-spacing:-.05em;line-height:1.22}
+.intro h1 em{font-style:normal;color:var(--accent)}
+.intro p{margin:0;color:var(--ink-2);font-size:.95rem}
+.get{margin-top:20px;border-radius:22px;padding:20px;background:linear-gradient(160deg,#FBF1EA,#FFFFFF);border:1px solid rgba(229,138,78,.35)}
+.get ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.get li{display:flex;gap:10px;align-items:flex-start;font-size:.93rem}
+.get li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%231b120c' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+.get li b{font-weight:700}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:800;font-size:1.02rem;text-decoration:none}
+.hint{margin:10px 0 0;font-size:.8rem;color:var(--ink-3);text-align:center}
+h2{margin:34px 0 12px;font-size:1.2rem;font-weight:800;letter-spacing:-.04em}
+h2 small{display:block;font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.08em;margin-bottom:2px}
+.moves{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.moves li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.moves .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
+.moves b{display:block;font-size:1rem;letter-spacing:-.03em}
+.moves span{display:block;font-size:.82rem;color:var(--ink-2)}
+.moves i{font-style:normal;font-size:.78rem;color:var(--ink-3);white-space:nowrap}
+.score{display:grid;gap:8px}
+.lv{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:center;padding:12px 16px;border-radius:16px;background:var(--panel)}
+.lv b{font-size:.9rem}
+.lv span{font-size:.88rem;color:var(--ink-2)}
+.lv.l1 b{color:#3E7F64}.lv.l2 b{color:#B7791F}.lv.l3 b{color:#C2513F}
+.stop{margin-top:8px;padding:14px 16px;border-radius:16px;border-left:4px solid #E5484D;background:var(--panel-2);font-size:.88rem;color:var(--ink-2);line-height:1.65}
+.stop b{color:var(--ink)}
+.cta{margin-top:34px;border-radius:20px;padding:22px 20px;background:linear-gradient(160deg,#F4F3EF,#FBF7F2);border:1px solid var(--line-2)}
+.cta h3{margin:0;font-size:1.15rem;font-weight:800;letter-spacing:-.03em}
+.cta p{margin:6px 0 14px;font-size:.88rem;color:var(--ink-2)}
+.cta .fmt{display:block;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--panel-2);font-size:.9rem;color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;width:100%;font-size:.98rem}
+.btn-kakao{background:var(--kakao);color:var(--kakao-ink)}
+.btn-line{background:transparent;border:1px solid var(--line-2);color:var(--ink);margin-top:8px}
+.ebook{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;margin-top:12px;padding:14px;border-radius:18px;border:1px solid rgba(229,138,78,.35);background:rgba(229,138,78,.08);text-decoration:none}
+.ebook img{display:block;width:100%;height:auto;border-radius:3px;filter:drop-shadow(0 8px 14px rgba(21,26,23,.22))}
+.ebook small{display:block;font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.ebook b{display:block;font-size:.98rem;letter-spacing:-.03em;line-height:1.4;margin-top:2px}
+.ebook span{display:block;font-size:.8rem;color:var(--ink-2);margin-top:4px}
+.disc{margin-top:22px;font-size:.74rem;color:var(--ink-3);line-height:1.7}
+.disc b{color:var(--ink-2)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.dock .in{max-width:620px;margin:0 auto}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 34 34"><defs><radialGradient id="mg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F6B07E"/><stop offset=".6" stop-color="#E58A4E"/><stop offset="1" stop-color="#C9652E"/></radialGradient></defs><circle cx="17" cy="17" r="16" fill="url(#mg)"/><circle cx="17" cy="17" r="13.6" fill="none" stroke="rgba(255,255,255,.38)" stroke-width=".8"/><g fill="#fff"><rect x="15.2" y="7.4" width="6.6" height="3.7" rx="1.7" transform="rotate(-14 18.5 9.25)"/><rect x="12.6" y="12.3" width="6.6" height="3.7" rx="1.7" transform="rotate(-5 15.9 14.15)"/><rect x="12.6" y="17.6" width="6.6" height="3.7" rx="1.7" transform="rotate(5 15.9 19.45)"/><rect x="15.2" y="22.6" width="6.6" height="3.7" rx="1.7" transform="rotate(14 18.5 24.45)"/></g></svg></span>
+      <span class="word"><b>스마일허리</b><small>JAY COACH · BACK CARE</small></span>
+    </a>
+    <a class="back" href="index.html">홈으로</a>
+  </header>
+
+  <section class="intro">
+    <span class="badge">무료 자료</span>
+    <p class="q">허리에 좋다고 해서 걷는데, 걷고 나면 더 뻐근하신가요?</p>
+    <h1>걷기 전 5분<br><em>허리 움직임 루틴</em></h1>
+    <p>많이 걷기 전에,<br>오늘 내 몸이 어떻게 반응하는지부터 확인합니다.</p>
+  </section>
+
+  <section class="get">
+    <ul>
+      <li><span><b>동작 5가지</b> · 동작마다 약 1분</span></li>
+      <li><span><b>동작 영상</b> · PDF 안 '영상으로 따라하기' 버튼</span></li>
+      <li><span><b>7일 체크표</b> · 운동 전후 점수와 다음 날 반응</span></li>
+    </ul>
+    <a class="go" href="walk5-routine.pdf" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+      루틴 PDF 받기 (3쪽)
+    </a>
+    <p class="hint">열린 PDF는 화면 위 공유·저장 버튼으로 폰에 저장할 수 있습니다.</p>
+  </section>
+
+  <h2><small>5 MOVES</small>5분 동안 할 동작</h2>
+  <ol class="moves">
+    <li><span class="n">1</span><div><b>누워서 호흡</b><span>호흡으로 깨우기</span></div><i>약 1분</i></li>
+    <li><span class="n">2</span><div><b>캣카우</b><span>가볍게 풀기</span></div><i>약 1분</i></li>
+    <li><span class="n">3</span><div><b>글루트 브릿지</b><span>엉덩이로 힘 쓰기</span></div><i>약 1분</i></li>
+    <li><span class="n">4</span><div><b>발목 운동</b><span>걷기 준비</span></div><i>20~30회</i></li>
+    <li><span class="n">5</span><div><b>외발서기</b><span>서서 균형</span></div><i>약 1분</i></li>
+  </ol>
+
+  <h2><small>BEFORE YOU START</small>시작 전, 지금 몇 점인가요?</h2>
+  <div class="score">
+    <div class="lv l1"><b>1~3점</b><span>루틴 그대로 진행</span></div>
+    <div class="lv l2"><b>4~6점</b><span>범위를 줄이고 더 천천히</span></div>
+    <div class="lv l3"><b>7~10점</b><span>루틴보다 휴식, 계속되면 의료진 상담</span></div>
+  </div>
+  <p class="stop"><b>멈춤 기준</b> · 동작 중 불편함이 운동 전보다 <b>2점 이상</b> 올라가거나, 저림·찌릿함이 생기면 그 동작은 바로 멈춥니다.</p>
+
+  <section class="cta">
+    <h3>해보고 알려주세요</h3>
+    <p>아래처럼 보내주시면, 다음에 어떤 움직임부터<br>확인하면 좋을지 같이 이야기해드릴게요.</p>
+    <span class="fmt">운동 전 ○점 → 운동 후 ○점 / 가장 어려웠던 동작</span>
+    <a class="btn btn-kakao" href="https://open.kakao.com/o/sbhzJCOi" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.7.6.5l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
+      카톡으로 결과 보내기
+    </a>
+    <a class="btn btn-line" href="https://naver.me/xucZYLKX" target="_blank" rel="noopener">무료 상담 신청서 쓰기</a>
+    <a class="ebook" href="https://www.latpeed.com/products/gYidX" target="_blank" rel="noopener">
+      <img src="img/ebook.jpg" alt="전자책 표지" width="480" height="712" loading="lazy">
+      <div><small>E-BOOK</small><b>점수별 4주 움직임 루틴은<br>전자책에 담았습니다</b><span>또 아픈 허리, 범인은 따로 있습니다 →</span></div>
+    </a>
+  </section>
+
+  <p class="disc">이 루틴은 의료 진단·치료 목적이 아닌,<br>일상 움직임을 확인하기 위한 자료입니다.<br><b>저림, 감각 이상, 근력 저하, 심한 통증이 있다면<br>의료진 상담을 권장합니다.</b><br>© 2026 SMILEHURI · JAY COACH</p>
+</div>
+
+<div class="dock"><div class="in"><a class="go" href="walk5-routine.pdf" target="_blank" rel="noopener">루틴 PDF 받기</a></div></div>
+<!-- 방문자 통계 (GoatCounter) -->
+<script data-goatcounter="https://smilehuri.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* 버튼 클릭 집계: 누가 눌렀는지는 남지 않고, 어떤 버튼이 몇 번 눌렸는지만 GoatCounter에 기록됩니다 */
+(function(){
+  var PAGE={'/selfcheck':'1분 체크 페이지','/check':'기록장 페이지','/5min':'5분 루틴 페이지'};
+  var SEC={check:'체크 섹션',results:'회원 사례',classes:'수업 안내',how:'진행 과정',coach:'코치 소개',faq:'자주 묻는 질문',start:'상담 섹션'};
+  function area(a){
+    var p=location.pathname.replace(/\.html$/,'').replace(/\/$/,'');
+    if(PAGE[p])return PAGE[p];
+    if(a.closest('.dock'))return '하단 고정 버튼';
+    if(a.closest('footer'))return '맨 아래';
+    var s=a.closest('section');
+    if(s&&s.classList.contains('hero'))return '첫 화면';
+    if(s&&SEC[s.id])return SEC[s.id];
+    return '메인';
+  }
+  function kind(h){
+    if(h.indexOf('open.kakao.com')>-1)return '카톡 상담';
+    if(h.indexOf('naver.me')>-1)return '상담 신청서';
+    if(h.indexOf('latpeed.com')>-1)return '전자책';
+    if(/walk5-routine\.pdf/.test(h))return '5분 루틴 PDF';
+    if(/selfcheck/.test(h))return '1분 허리 체크';
+    if(/(^|\/)check(\.html)?([?#]|$)/.test(h))return '7일 기록장';
+    return '';
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return;
+    var k=kind(a.getAttribute('href')||'');
+    if(!k)return;
+    if(window.goatcounter&&window.goatcounter.count)
+      window.goatcounter.count({path:'클릭: '+k+' ('+area(a)+')',title:k,event:true});
+  },true);
+})();
+</script>
+</body>
+</html>
